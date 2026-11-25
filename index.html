@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chemical Process Pump Metallurgy &amp; ASTM Cast Alloy Selector — YSM Pumps Open Data</title>
+  <meta name="description" content="Open engineering guide &amp; interactive selector for chemical pump metallurgy: WCB, CF8M (316SS), CD4MCu Duplex, CN7M Alloy 20, Monel, Nickel, Hastelloy B/C, Titanium Gr.2 &amp; Zirconium across 25 industrial services." />
+  <style>
+    :root { --navy:#0b2239; --orange:#ea580c; --blue:#0284c7; --bg:#f1f5f9; --border:#cbd5e1; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:#0f172a; line-height:1.5; }
+    header { background:linear-gradient(135deg,#071726,#123456); color:#fff; padding:28px 20px; border-bottom:4px solid var(--orange); }
+    .wrap { max-width:1180px; margin:0 auto; }
+    h1 { margin:8px 0; font-size:clamp(22px,3vw,30px); }
+    .btns { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .btn { padding:8px 14px; border-radius:6px; font-size:13px; font-weight:700; text-decoration:none; display:inline-block; }
+    .btn-p { background:var(--orange); color:#fff; }
+    .btn-o { background:rgba(255,255,255,0.1); color:#fff; border:1px solid rgba(255,255,255,0.3); }
+    main { padding:22px 20px 44px; }
+    .bar { display:grid; grid-template-columns:2fr 1fr; gap:12px; margin-bottom:16px; }
+    input, select { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:14px; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(350px,1fr)); gap:16px; }
+    .card { background:#fff; border:1px solid var(--border); border-radius:10px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; }
+    .chem { font-size:17px; font-weight:800; color:var(--navy); }
+    .es { font-size:12px; color:#64748b; margin-bottom:8px; }
+    .pill { display:inline-block; padding:3px 8px; border-radius:5px; font-size:12px; font-weight:700; margin:2px 4px 2px 0; }
+    .ok { background:#dcfce7; color:#166534; }
+    .up { background:#dbeafe; color:#1e40af; }
+    .bad { background:#fee2e2; color:#991b1b; }
+    .note { font-size:13px; color:#334155; background:#f8fafc; border-left:3px solid var(--blue); padding:8px 10px; margin:10px 0; border-radius:4px; }
+    footer { background:#fff; border-top:1px solid var(--border); padding:20px; font-size:12px; color:#475569; }
+    footer a { color:var(--blue); }
+    @media (max-width:680px){ .bar{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div style="font-size:12px;color:#7dd3fc;font-weight:700;letter-spacing:0.5px;">OPEN METALLURGY MATRIX · ASTM CAST ALLOYS FOR ANSI / ISO / API PUMPS</div>
+      <h1>Chemical Process Pump Metallurgy &amp; Corrosion Selector</h1>
+      <p style="margin:0;color:#cbd5e1;font-size:14px;max-width:850px;">Screen 25 aggressive chemical, mining (SX-EW / Lithium), and slurry services across 10 ASTM cast alloys poured in-house by YSM Pumps (WCB, CF8M, CD4MCu, Alloy 20, Monel, Nickel, Hastelloy B/C, Titanium Gr.2, Zirconium).</p>
+      <div class="btns">
+        <a class="btn btn-p" href="https://ysmpumps.com/resources/ansi-pump-cast-alloy-reference/?utm_source=github&utm_medium=metallurgy_pages" target="_blank" rel="noopener">Full Alloy Reference (EN)</a>
+        <a class="btn btn-o" href="https://ysmbombas.com/guia-tecnica/seleccion-metalurgica-bombas-quimicas-wcb-cf8m-cd4mcu-alloy20-titanio/?utm_source=github&utm_medium=metallurgy_pages" target="_blank" rel="noopener">Guía Metalúrgica (ES)</a>
+        <a class="btn btn-o" href="https://keleiming.github.io/ansi-b73-1-pump-engineering-toolkit/" target="_blank" rel="noopener">223 OEM Part Lookup Tool</a>
+        <a class="btn btn-o" href="https://www.youtube.com/@YSMPumps" target="_blank" rel="noopener">YouTube Engineering Guides</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="bar">
+      <input id="q" type="text" placeholder="Search chemical, mineral, or alloy (e.g. sulfuric, hypochlorite, lithium, SX-EW, Titanium, CD4MCu, HCl)..." />
+      <select id="f-alloy">
+        <option value="">Filter by Primary Alloy (All 25 Services)</option>
+        <option value="CF8M">CF8M / CF3M (316 / 316L SS)</option>
+        <option value="CD4MCu">CD4MCu (Duplex)</option>
+        <option value="Alloy 20">CN7M (Alloy 20)</option>
+        <option value="Titanium">Titanium Grade 2 / 3</option>
+        <option value="Hastelloy">Hastelloy B / C-276</option>
+        <option value="Nickel">Nickel / Monel</option>
+      </select>
+    </div>
+    <div id="meta" style="font-size:13px;color:#475569;margin-bottom:12px;">Loading 25 chemical services...</div>
+    <div class="cards" id="cards"></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <strong>Engineering Disclaimer:</strong> Preliminary screening reference only; trace halides, aeration, galvanic coupling, and velocity alter corrosion rates. Send full fluid chemistry &amp; temperature to YSM Pumps Engineering (<a href="https://ysmpumps.com/contact-us-2/?utm_source=github&utm_medium=metallurgy_pages">ysmpumps.com</a> · <a href="https://ysmbombas.com/">ysmbombas.com</a> · WhatsApp +86 186 1541 9318 · X <a href="https://x.com/YSMPumps">@YSMPumps</a>) for heat-verified EN 10204 3.1 PMI casting quotes.
+    </div>
+  </footer>
+  <script>
+    let rows = [];
+    function render() {
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      const fa = document.getElementById('f-alloy').value.toLowerCase();
+      const hits = rows.filter(r => {
+        if (fa && !(r.primary_alloy + ' ' + r.severe_upgrade_alloy).toLowerCase().includes(fa)) return false;
+        if (!q) return true;
+        return Object.values(r).join(' ').toLowerCase().includes(q);
+      });
+      document.getElementById('meta').textContent = 'Showing ' + hits.length + ' of ' + rows.length + ' industrial fluid services';
+      document.getElementById('cards').innerHTML = hits.map(r => `
+        <article class="card">
+          <div>
+            <div class="chem">${r.chemical_en}</div>
+            <div class="es">${r.chemical_es} · <strong>${r.concentration}</strong> · ≤ ${r.max_temp_c} °C</div>
+            <div><span class="pill ok">Primary: ${r.primary_alloy}</span><span class="pill up">Severe: ${r.severe_upgrade_alloy}</span></div>
+            <div style="margin-top:4px;"><span class="pill bad">Avoid: ${r.avoid_alloys}</span></div>
+            <div class="note">${r.engineering_note}</div>
+          </div>
+          <div style="font-size:12px;border-top:1px solid #e2e8f0;padding-top:10px;display:flex;justify-content:space-between;align-items:center;">
+            <span><strong>${r.recommended_series}</strong></span>
+            <span>
+              <a href="${r.en_url}?utm_source=github&utm_medium=metallurgy_pages" target="_blank" rel="noopener" style="color:#0284c7;font-weight:700;margin-right:8px;">EN Guide</a>
+              <a href="${r.es_url}?utm_source=github&utm_medium=metallurgy_pages" target="_blank" rel="noopener" style="color:#15803d;font-weight:700;">Guía ES</a>
+            </span>
+          </div>
+        </article>`).join('');
+    }
+    document.getElementById('q').addEventListener('input', render);
+    document.getElementById('f-alloy').addEventListener('input', render);
+    fetch('./chemical_service_alloy_matrix.json').then(r => r.json()).then(d => { rows = d; render(); });
+  </script>
+</body>
+</html>
